@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Typography Preview — Swiss Sales (Not Live Design)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23302c;--gold:#a98a52;--paper:#faf9f6;--cream:#f2efe8;--muted:#52605a;--line:#e1dbce;--serif:'Libre Baskerville',Georgia,serif;--display:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}.shell{max-width:1250px;padding:0 34px;margin:auto}
+.preview{background:#24322f;color:#fff;font:600 12px var(--sans);letter-spacing:.12em;text-align:center;padding:13px 18px;text-transform:uppercase}
+.preview span{color:#d9c28e}
+nav{border-bottom:1px solid var(--line);background:#faf9f6}
+.nav-inner{min-height:110px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:flex;align-items:center;gap:17px;text-decoration:none;font-family:Georgia,serif;font-size:28px;letter-spacing:.17em;white-space:nowrap}
+.brand img{width:54px;height:72px;object-fit:contain}
+.links{display:flex;align-items:center;gap:33px;font:600 13px var(--sans);letter-spacing:.09em}
+.links a{text-decoration:none}.links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:20px;text-decoration:none;background:var(--ink);color:white;padding:19px 25px;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.15em;white-space:nowrap;border:1px solid var(--ink)}
+.hero{padding:94px 0 96px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 5%,#f1ebe0 0%,#faf9f6 60%)}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.eyebrow{color:var(--gold);font:700 12px var(--sans);letter-spacing:.25em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:32px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(68px,7vw,112px)/.88 var(--display);letter-spacing:-.035em;margin:23px 0 30px}
+h1 em,h2 em{color:var(--gold);font-weight:500}
+.hero-copy{font:400 20px/1.95 var(--serif);max-width:570px;color:#3e4c45}
+.hero-copy strong{font-weight:700;color:var(--ink);background:linear-gradient(transparent 65%,#e7ddc9 65%)}
+.hero-copy .line{display:block;margin-top:18px}
+.seal{display:flex;align-items:center;justify-content:center;padding:36px 0;position:relative}
+.seal:before{content:"";position:absolute;border:1px solid #e6ded0;width:min(100%,470px);aspect-ratio:1;border-radius:100%}
+.seal img{width:min(52%,250px);filter:drop-shadow(0 10px 18px rgba(43,45,39,.04));z-index:1}
+.hero-actions{display:flex;gap:14px;margin-top:32px}.hero-actions .alt{background:transparent;color:var(--ink)}
+.note{font:600 11px/1.6 var(--sans);letter-spacing:.12em;color:#6f745f;text-transform:uppercase;margin-top:28px}
+.section{padding:110px 0;border-bottom:1px solid var(--line)}
+.section-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:120px}
+h2{font:600 clamp(52px,5.2vw,82px)/.97 var(--display);letter-spacing:-.03em;margin:15px 0 28px}
+.prose{font:400 19px/2 var(--serif);color:var(--muted)}
+.prose p+p{margin-top:23px}.prose strong{color:var(--ink);font-weight:700}
+.highlight{background:linear-gradient(transparent 66%,#e7dfcf 66%);color:var(--ink);font-weight:700}
+.strategy{background:#f3f0e9}
+.strategy-items{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:55px}
+.item{padding:35px 30px 42px;border:1px solid #dfd8cc;background:#faf9f6}
+.n{font:700 11px var(--sans);color:var(--gold);letter-spacing:.2em;margin-bottom:18px}
+h3{font:600 40px/1.03 var(--display);margin-bottom:18px}
+.item p{font:400 17px/1.85 var(--serif);color:var(--muted)}
+.item strong{color:var(--ink)}
+.proof{background:var(--ink);color:white}
+.proof .eyebrow{color:#d5bf92}
+.proof h2{max-width:930px}
+.proof .prose{color:#e1e3dd;max-width:850px}
+.proof strong{color:white}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:45px}
+.metric{border-top:1px solid #65716c;padding-top:22px}
+.metric b{display:block;font:600 68px/1 var(--display);color:#d8c18e}
+.metric span{font:500 14px/1.7 var(--sans);color:#dce1dc}
+.bottom{padding:90px 0;text-align:center}
+.bottom h2{margin:14px auto 25px;max-width:900px}.bottom p{max-width:650px;margin:auto auto 35px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:#727a70;font:12px var(--sans)}
+@media(max-width:950px){.links{display:none}.hero-inner,.section-grid{grid-template-columns:1fr;gap:35px}.hero{padding:65px 0}.seal{display:none}.strategy-items{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.brand{font-size:21px}.nav-inner{min-height:82px}.brand img{width:44px;height:57px}.section{padding:72px 0}.hero-copy{font-size:18px}}
+@media(max-width:560px){.shell{padding:0 23px}h1{font-size:63px}.nav-inner .btn{font-size:10px;padding:15px}.brand{letter-spacing:.1em;font-size:18px}.hero-actions{flex-direction:column}.metrics{grid-template-columns:1fr}.prose{font-size:18px}h2{font-size:54px}}
+</style></head>
+<body>
+<div class="preview">SWISS SALES TYPOGRAPHY STUDY <span>· PRIVATE PREVIEW · NOT THE LIVE WEBSITE</span></div>
+<nav><div class="shell nav-inner"><a class="brand" href="https://swisssales.com/"><img src="/assets/crest-mark.svg" alt="Swiss Sales original crest">SWISS SALES</a><div class="links"><a href="#idea">The Idea</a><a href="#strategy">Partnership</a><a href="#results">Partner Results</a></div><a class="btn" href="#contact">Request a Conversation ↗</a></div></nav>
+<main>
+<section class="hero"><div class="shell hero-inner">
+<div>
+<div class="eyebrow">Sales by Attraction</div>
+<h1>Be the business they <em>come looking for.</em></h1>
+<p class="hero-copy">The best customers don't need to be chased. <strong>They're already looking for what you sell.</strong><span class="line">We help them <strong>discover your business through AI recommendations and organic search</strong>—and turn that discovery into sales.</span></p>
+<div class="hero-actions"><a class="btn" href="#strategy">See the Strategy ↗</a><a class="btn alt" href="#results">Partner Results →</a></div>
+<p class="note">AI RECOMMENDATIONS · ORGANIC SEARCH · MEASURABLE SALES</p>
+</div>
+<div class="seal"><img src="/assets/crest.svg" alt="Original Swiss Sales ibex crest"></div>
+</div></section>
+<section class="section" id="idea"><div class="shell section-grid">
+<div><div class="eyebrow">The Swiss Sales Idea</div><h2>Let the <em>recommendation</em> do the selling.</h2></div>
+<div class="prose"><p>When someone asks AI for the best place to buy what you sell, <strong>your business should have a reason to be part of the answer.</strong></p><p>That's the idea behind <span class="highlight">Sales by Attraction.</span> Rather than interrupting people with another pitch, we position your business where the right buyers are already searching.</p><p>Then we follow the numbers that matter: <strong>qualified buyers, orders, and sales.</strong></p></div>
+</div></section>
+<section class="section strategy" id="strategy"><div class="shell"><div class="eyebrow">One Specialty. One Commercial Outcome.</div><h2>Earn the recommendation.<br><em>Win the sale.</em></h2>
+<div class="strategy-items">
+<div class="item"><div class="n">01 / AI DISCOVERY</div><h3>Be the answer.</h3><p>Help AI assistants understand <strong>what makes your business worth recommending</strong> when buyers ask what to purchase.</p></div>
+<div class="item"><div class="n">02 / ORGANIC SEARCH</div><h3>Get found.</h3><p>Build visibility for the questions people ask <strong>when they're ready to choose</strong> a product or partner.</p></div>
+<div class="item"><div class="n">03 / SALES</div><h3>Make it count.</h3><p>Go beyond rankings. Connect <strong>recommendations and qualified visits</strong> to actual purchasing decisions.</p></div>
+</div></div></section>
+<section class="section proof" id="results"><div class="shell"><div class="eyebrow">A Partnership in Action</div><h2>Visibility is a start.<br><em>Sales are the measure.</em></h2>
+<div class="prose"><p>At PackagingSupplies.com, reported figures show that AI discovery has become <strong>a measurable source of new customers.</strong> The figures below represent previously reported monthly estimates verified through Shopify and Google Analytics.</p></div>
+<div class="metrics"><div class="metric"><b>$12K</b><span>Monthly sales attributed to LLM referrals</span></div><div class="metric"><b>$5K</b><span>Monthly sales attributed to Google AI Overviews</span></div><div class="metric"><b>$17K</b><span>Combined monthly first-time sales attributed to AI</span></div></div></div></section>
+<section class="bottom" id="contact"><div class="shell"><div class="eyebrow" style="justify-content:center">The Partnership</div><h2>You've built something <em>exceptional.</em><br>Let the right buyers find it.</h2><p class="prose">For established businesses seeking <strong>sales through AI recommendations and organic search.</strong></p><a class="btn" href="https://swisssales.com/#contact">Request a Conversation ↗</a></div></section>
+</main><footer><div class="shell">Swiss Sales · Sales by Attraction &nbsp;&nbsp; | &nbsp;&nbsp; Typography preview only. No changes to the live homepage.</div></footer>
+</body></html>
