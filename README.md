@@ -1,6 +1,6 @@
 # Swiss Sales
 
-Premium consulting website for swisssales.com, hosted on GitHub Pages.
+Swiss Sales is an AI-referred sales engine for established ecommerce companies. The website is hosted on GitHub Pages. All public positioning focuses on AI recommendations, identifiable referrals, first orders and repeat customer revenue. Technical discoverability supports this outcome; it is not a separate offering.
 
 Files: index.html, assets/crest.svg, assets/logo-lockup.svg, CNAME, robots.txt and sitemap.xml.
 
