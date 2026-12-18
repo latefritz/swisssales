@@ -11,7 +11,7 @@ Swiss Sales is a growth partner for established companies generating at least $5
 - `case-studies/` and `insights/`: supporting results and practical guides.
 - `CNAME`, `robots.txt`, and `sitemap.xml`: hosting and discoverability configuration.
 
-Company copy uses we, us, and our. The crest motto is DOMINUS PROVIDEBIT. The homepage places Proverbs 14:23 (NASB) beneath the Swiss Growth Method. Historical case-study figures remain dated and identified as reported attribution estimates.
+Company copy uses we, us, and our. Body copy should use connected, natural sentences and concrete examples. Avoid strings of clipped fragments or corporate phrases such as "the distribution partner nobody's called." Explain partnerships in terms of existing relationships with businesses that could sell the company's products or subscriptions. The crest motto is DOMINUS PROVIDEBIT. The homepage places Proverbs 14:23 (NASB) beneath the Swiss Growth Method. Historical case-study figures remain dated and identified as reported attribution estimates. The PackagingSupplies.com case study credits Swiss Sales with identifying the opportunity, developing the strategy, and implementing the AI search channel. Copy must make that implementation role clear. Public pricing is an annual partnership with a monthly retainer starting at $10,000 plus a commission on agreed new sales. The retainer is positioned around the opportunity and the sales growth sought. No commission percentage or private client compensation is published.
 
 ## Publishing
 
