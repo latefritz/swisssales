@@ -50,10 +50,10 @@ async function loadPage(path,width,section=''){
   await new Promise((resolve,reject)=>{
     const timer=setTimeout(()=>reject(new Error('Preview load timed out')),20000);
     frame.onload=()=>{clearTimeout(timer);resolve()};
-    frame.src=path+'?responsive-review=20261218'+(section?'#'+section:'');
+    frame.src=path+'?responsive-review=20261218-2'+(section?'#'+section:'');
   });
   await frame.contentDocument.fonts.ready;
-  await Promise.all([...frame.contentDocument.images].map(img=>img.decode().catch(()=>{})));
+  await Promise.all([...frame.contentDocument.images].filter(img=>img.loading!=='lazy'||img.complete).map(img=>img.decode().catch(()=>{})));
   await new Promise(resolve=>frame.contentWindow.requestAnimationFrame(()=>frame.contentWindow.requestAnimationFrame(resolve)));
 }
 function label(el){return el.tagName.toLowerCase()+(el.id?'#'+el.id:el.classList.length?'.'+[...el.classList].slice(0,3).join('.'):'')}
@@ -79,7 +79,7 @@ function measure(){
       }
     }
   }
-  for(const img of doc.images){if(!img.complete||!img.naturalWidth)images.push(img.getAttribute('src'))}
+  for(const img of doc.images){if((img.loading!=='lazy'||img.complete)&&(!img.complete||!img.naturalWidth))images.push(img.getAttribute('src'))}
   return {path:w.location.pathname,width:w.innerWidth,contentWidth:vw,scrollWidth:doc.documentElement.scrollWidth,fonts:doc.fonts.status,boxes,text,brokenImages:images,headings};
 }
 async function preview(){

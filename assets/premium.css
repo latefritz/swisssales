@@ -24,7 +24,7 @@
   --accent-light:var(--ss-platinum);
   --focus:var(--ss-steel);
 }
-html {scroll-behavior:smooth}
+html {scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body.swiss-home,body.swiss-interior {background:var(--ss-paper);color:var(--ss-ink)}
 ::selection {background:var(--ss-platinum);color:var(--ss-deep)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
@@ -268,7 +268,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* Consistent spacing and readable wrapping throughout the site. */
 .swiss-home h2,.swiss-home h3,.swiss-interior h2,.swiss-interior h3 {text-wrap:balance}
 .swiss-home p,.swiss-interior p {text-wrap:pretty}
+.swiss-home :is(h1,h2,h3,p,a,button),
+.swiss-interior :is(h1,h2,h3,p,a,button) {overflow-wrap:break-word}
 .swiss-home .label:before,.swiss-home .label:after {flex-shrink:0}
+.swiss-home .hero-unified>* {min-width:0;max-width:100%}
+.swiss-home .hero-unified h1 {width:min(100%,1090px)}
+.swiss-home .hero-unified .hero-sub {width:min(100%,770px)}
+.swiss-home .hero-cta,.swiss-home .hero-principles,.swiss-home .hero-punch {min-width:0;max-width:100%}
+.swiss-home .philosophy-copy a {text-decoration-thickness:1px;text-underline-offset:4px}
 .swiss-home .hero-principles span:last-child {border-right:0}
 .swiss-home .ticker-in {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;
@@ -291,6 +298,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .swiss-home .contact h2 {font-size:clamp(40px,4.8vw,64px);line-height:1.08}
 .swiss-home .menu-toggle,.swiss-home .modal>button.close {min-width:44px;min-height:44px}
 .swiss-home .modal {max-height:min(900px,calc(100vh - 40px));max-height:min(900px,calc(100dvh - 40px))}
+.swiss-home .modal>.label {padding-right:36px}
 .swiss-interior .nav-in {padding-left:36px;padding-right:36px}
 .swiss-interior .links a {white-space:nowrap}
 .swiss-interior .section {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4.2vw,64px)}
@@ -300,6 +308,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .swiss-interior .cta {max-width:100%;text-wrap:balance}
 .swiss-interior .calc-results strong {font-family:'Cormorant Garamond',Georgia,serif}
 @media(max-width:900px) {
+  .swiss-home :is(.philosophy,.equation-layout,.approach-grid,.quiet-layout,.faq-grid,.contact-inner) {
+    grid-template-columns:minmax(0,1fr);gap:32px
+  }
+  .swiss-home .philosophy-copy {padding-top:0}
+  .swiss-home .equation-chain {border-left:0;border-top:1px solid rgba(216,218,220,.25);padding:12px 0 0}
+  .swiss-home :is(.philosophy,.equation,.approach,.quiet,.faq,.contact) h2 {
+    font-size:clamp(36px,6.2vw,52px);line-height:1.1;letter-spacing:-.025em
+  }
   .swiss-interior .section {grid-template-columns:minmax(0,1fr);gap:14px}
   .swiss-interior .section h2 {max-width:22ch}
 }
@@ -322,10 +338,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .swiss-interior .calc-fields input {font-size:16px}
 }
 @media(max-width:480px) {
+  .swiss-home .nav-inner {gap:14px}
+  .swiss-home .nav .brand {gap:10px}
+  .swiss-home .nav .brand img.brand-wordmark {width:142px}
   .swiss-home .ticker-in {font-size:9px;letter-spacing:.04em;padding-top:16px;padding-bottom:16px}
   .swiss-home .ticker-in span,.swiss-home .ticker-in span:nth-child(2) {display:block;padding:0 9px}
   .swiss-home .ticker-in span+span:after {width:3px;height:3px}
   .swiss-interior .calc-results {grid-template-columns:minmax(0,1fr)}
+  .swiss-interior .hero h1 {font-size:clamp(34px,10vw,44px);line-height:1.08}
 }
 
 @media(prefers-reduced-motion:reduce) {

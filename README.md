@@ -17,6 +17,12 @@ Company copy uses we, us, and our. Body copy should use connected, natural sente
 
 The website is hosted on GitHub Pages and publishes from the `main` branch root. Custom domain: `swisssales.com`. Do not change `worldwatch.swisssales.com` records.
 
+## Responsive presentation
+
+Keep text inside its available column without hiding page overflow. Centered hero content needs explicit width limits, and long headings must have a safe wrapping fallback. Editorial two-column sections stack at 900px. Small-phone hero headings have a separate scale below 480px. Keep controls and links free of decorative arrow glyphs; use their wording, borders, and hover states to communicate the action. Preserve browser zoom and the SVG logo artwork.
+
+The Switzerland introduction keeps the business application after the country story. Its December 2026 factual basis is the [Federal Statistical Office's population release](https://statistik.admin.ch/en/news/2026-0167), the [Swiss government's economic overview](https://www.aboutswitzerland.eda.admin.ch/en/swiss-economy-overview), its [export overview](https://www.aboutswitzerland.eda.admin.ch/en/swiss-economy-overview-export), and [WIPO's 2026 Global Innovation Index](https://www.wipo.int/en/web/global-innovation-index/w/news/2026/highlights-from-the-launch-of-the-global-innovation-index-2026). The population is rounded; the innovation claim is explicitly dated.
+
 ## Contact form
 
 The homepage inquiry form submits to the FormSubmit endpoint configured in `index.html`. It collects name, business email, company, annual revenue, and the inquiry, with optional website and phone fields. Annual revenue is required and its ranges begin at $5 million. A honeypot and FormSubmit CAPTCHA are configured. The modal supports keyboard navigation and returns focus to its opener when closed.
