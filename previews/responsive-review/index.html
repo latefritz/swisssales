@@ -60,6 +60,8 @@ function label(el){return el.tagName.toLowerCase()+(el.id?'#'+el.id:el.classList
 function measure(){
   const doc=frame.contentDocument,w=frame.contentWindow,vw=doc.documentElement.clientWidth;
   const boxes=[],text=[],images=[],headings=[];
+  const main=doc.querySelector('.shell.main');
+  const gutters=main?{left:parseFloat(w.getComputedStyle(main).paddingLeft),right:parseFloat(w.getComputedStyle(main).paddingRight)}:null;
   for(const el of doc.querySelectorAll('body *')){
     if(!(el instanceof w.HTMLElement)||el.closest('.skip'))continue;
     const rect=el.getBoundingClientRect(),style=w.getComputedStyle(el);
@@ -80,7 +82,7 @@ function measure(){
     }
   }
   for(const img of doc.images){if((img.loading!=='lazy'||img.complete)&&(!img.complete||!img.naturalWidth))images.push(img.getAttribute('src'))}
-  return {path:w.location.pathname,width:w.innerWidth,contentWidth:vw,scrollWidth:doc.documentElement.scrollWidth,fonts:doc.fonts.status,boxes,text,brokenImages:images,headings};
+  return {path:w.location.pathname,width:w.innerWidth,contentWidth:vw,scrollWidth:doc.documentElement.scrollWidth,fonts:doc.fonts.status,boxes,text,brokenImages:images,gutters,headings};
 }
 async function preview(){
   status.textContent='Loading preview…';
@@ -100,7 +102,7 @@ document.querySelector('#audit').addEventListener('click',async()=>{
         report.textContent=JSON.stringify({complete:false,checked:results.length,results},null,2);
       }
     }
-    const issues=results.filter(r=>r.boxes.length||r.text.length||r.brokenImages.length||r.scrollWidth>r.contentWidth+1);
+    const issues=results.filter(r=>r.boxes.length||r.text.length||r.brokenImages.length||r.scrollWidth>r.contentWidth+1||(r.gutters&&(r.gutters.left<20||r.gutters.right<20)));
     report.textContent=JSON.stringify({complete:true,checked:results.length,issues:issues.length,results},null,2);
     status.textContent='Audit complete: '+results.length+' page/width combinations; '+issues.length+' with issues.';
   }catch(e){status.textContent='Audit stopped: '+e.message;report.textContent=JSON.stringify({complete:false,error:e.message,results},null,2);}
