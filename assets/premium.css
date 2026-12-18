@@ -1,45 +1,45 @@
 /* SWISS SALES · PREMIUM EDITORIAL DESIGN · 2026-12
    Inspired by confident high-contrast executive websites.
-   Original visual system: Swiss graphite, champagne gold and warm ivory.
+   Original visual system: midnight navy, champagne gold and warm ivory.
    Shared design overrides; original crest and legacy content retained. */
 :root{
-  --paper:#F8F7F2;
-  --ivory:#F0ECE3;
-  --line:#DED8C9;
-  --ink:#202722;
-  --ink-soft:#606961;
-  --soft:#606961;
-  --deep:#171D19;
-  --deeper:#111612;
-  --gold:#B99458;
-  --gold-light:#E1C38A;
-  --ss-cream:#F8F7F2;
-  --ss-black:#151A17;
-  --ss-gold:#C9A76B;
-  --ss-muted:#BFC5BB;
+  --paper:#F7F5EF;
+  --ivory:#EEEAE2;
+  --line:#DDD5C8;
+  --ink:#203048;
+  --ink-soft:#647184;
+  --soft:#647184;
+  --deep:#17263C;
+  --deeper:#101B2C;
+  --gold:#C6A76F;
+  --gold-light:#E4C995;
+  --ss-cream:#F7F5EF;
+  --ss-black:#101B2C;
+  --ss-gold:#C6A76F;
+  --ss-muted:#C2C7CF;
 }
 html{scroll-behavior:smooth}
-body.swiss-home,body.swiss-interior{background:var(--ss-cream);color:#202722}
-::selection{background:#CFB57B;color:#111612}
+body.swiss-home,body.swiss-interior{background:var(--ss-cream);color:#203048}
+::selection{background:#E4C995;color:#101B2C}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-  outline:2px solid #D2AD6B;outline-offset:4px
+  outline:2px solid #C6A76F;outline-offset:4px
 }
 
 /* A restrained, dark executive masthead */
 .swiss-home .nav,.swiss-interior .nav{
-  background:rgba(20,25,22,.98);
+  background:rgba(23,38,60,.98);
   border-bottom:1px solid rgba(201,167,107,.32);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
-  color:#F7F4EC;
+  color:#F7F5EF;
   z-index:30;
 }
 .swiss-home .nav .brand-name,.swiss-interior .nav .brand{
-  color:#F8F4EA;
+  color:#F7F5EF;
   letter-spacing:.13em;
 }
 .swiss-home .nav .brand img,.swiss-interior .nav .brand img{
-  background:#F4F0E5;
+  background:#F7F5EF;
   border:1px solid rgba(201,167,107,.6);
   padding:4px;
   width:47px;
@@ -48,29 +48,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   border-radius:2px;
 }
 .swiss-home .nav-links a,.swiss-interior .links a{
-  color:#E7E4DB;
+  color:#E4E6E8;
   font-family:'DM Sans',Arial,sans-serif;
   font-weight:600;
   letter-spacing:.06em;
   transition:color .18s ease;
 }
-.swiss-home .nav-links a:hover,.swiss-interior .links a:hover{color:#E1C38A}
-.swiss-home .menu-toggle{color:#F8F4EB}
+.swiss-home .nav-links a:hover,.swiss-interior .links a:hover{color:#E4C995}
+.swiss-home .menu-toggle{color:#F7F5EF}
 .swiss-home .nav .nav-cta{
   background:var(--ss-gold);
-  color:#1B201A;
+  color:#17263C;
   border-color:var(--ss-gold);
   font-size:10px;
   font-weight:700;
 }
-.swiss-home .nav .nav-cta:hover{background:#E4CA93;border-color:#E4CA93;color:#151A17}
-.swiss-home .nav-links.open{background:#171D19;border-bottom:1px solid rgba(201,167,107,.35)}
-.swiss-home .nav-links.open a{color:#F8F4EA}
+.swiss-home .nav .nav-cta:hover{background:#E9D29F;border-color:#E9D29F;color:#101B2C}
+.swiss-home .nav-links.open{background:#17263C;border-bottom:1px solid rgba(201,167,107,.35)}
+.swiss-home .nav-links.open a{color:#F7F5EF}
 
 /* HOMEPAGE: direct question, no gradients or decorative background circles */
 .swiss-home .hero{
-  background:#171D19;
-  color:#F8F5EB;
+  background:#17263C;
+  color:#F7F5EF;
   border-top:1px solid rgba(234,208,148,.09);
   border-bottom:1px solid rgba(198,166,105,.32);
   isolation:isolate;
@@ -84,8 +84,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .swiss-home .hero-seal{
   height:auto;
   margin:0 0 31px;
-  background:#F3F0E7;
-  border:1px solid #B8985F;
+  background:#F7F5EF;
+  border:1px solid #C6A76F;
   padding:12px 18px;
   box-shadow:0 0 0 6px rgba(194,158,92,.06);
 }
@@ -95,14 +95,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   object-fit:contain;
 }
 .swiss-home .hero-unified .label{
-  color:#E1C38A;
+  color:#E4C995;
   letter-spacing:.23em;
   font-size:11px;
 }
 .swiss-home .hero-unified .label:before,
-.swiss-home .hero-unified .label:after{background:#B99861;width:34px}
+.swiss-home .hero-unified .label:after{background:#C6A76F;width:34px}
 .swiss-home .hero-unified h1{
-  color:#F8F7F3;
+  color:#F7F5EF;
   font-family:'Cormorant Garamond',Georgia,serif;
   font-size:clamp(49px,5.6vw,82px);
   letter-spacing:-.028em;
@@ -112,39 +112,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   text-wrap:balance;
   font-weight:600;
 }
-.swiss-home .hero-unified h1 em{color:#E6C78C;font-weight:500}
+.swiss-home .hero-unified h1 em{color:#E4C995;font-weight:500}
 .swiss-home .hero-sub{
   max-width:770px;
-  color:#D6D8D0;
+  color:#D9DFE5;
   font-family:'Libre Baskerville',Georgia,serif;
   font-size:clamp(16px,1.23vw,19px);
   line-height:1.85;
   margin-bottom:32px;
 }
 .swiss-home .hero-sub strong{
-  color:#F6E9CF;
+  color:#F5E9D0;
   background:none;
 }
 .swiss-home .hero-cta{gap:14px}
 .swiss-home .hero-cta .btn{
   min-height:57px;
-  background:#C9A76B;
-  color:#171C17;
-  border:1px solid #C9A76B;
+  background:#C6A76F;
+  color:#17263C;
+  border:1px solid #C6A76F;
   font-weight:700;
   letter-spacing:.11em;
   padding:16px 24px;
 }
-.swiss-home .hero-cta .btn:hover{background:#E6CA96;border-color:#E6CA96;transform:translateY(-2px)}
+.swiss-home .hero-cta .btn:hover{background:#E9D29F;border-color:#E9D29F;transform:translateY(-2px)}
 .swiss-home .hero-cta .btn.ghost{
   background:transparent;
   border:1px solid rgba(224,203,156,.6);
-  color:#F3F0E7;
+  color:#F7F5EF;
 }
-.swiss-home .hero-cta .btn.ghost:hover{background:rgba(223,198,150,.12);border-color:#E2C38B}
+.swiss-home .hero-cta .btn.ghost:hover{background:rgba(223,198,150,.12);border-color:#E4C995}
 .swiss-home .hero-principles{
   border-top:1px solid rgba(216,194,153,.3);
-  color:#DADBD4;
+  color:#D9DFE5;
   margin-top:52px;
   padding-top:24px;
   font-family:'DM Sans',Arial,sans-serif;
@@ -152,62 +152,62 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   letter-spacing:.025em;
 }
 .swiss-home .hero-principles span{border-right:1px solid rgba(216,194,153,.25);padding:0 21px}
-.swiss-home .hero-punch{color:#B7AA90;font-size:11px;letter-spacing:.085em;margin-top:19px}
+.swiss-home .hero-punch{color:#C6B799;font-size:11px;letter-spacing:.085em;margin-top:19px}
 
 /* Light, precise editorial pages follow the dark opening. */
-.swiss-home .ticker{background:#E9E4D8;border-bottom:1px solid #D8D0BE}
-.swiss-home .ticker-in{color:#434A42;letter-spacing:.12em}
+.swiss-home .ticker{background:#EBE6DC;border-bottom:1px solid #DAD2C4}
+.swiss-home .ticker-in{color:#354760;letter-spacing:.12em}
 .swiss-home #philosophy{
-  background:#F8F7F2;
+  background:#F7F5EF;
 }
-.swiss-home .philosophy .chapter{color:#80745F}
-.swiss-home .philosophy-copy p{color:#4A524B;line-height:1.85}
-.swiss-home .works{background:#EFEEE8}
-.swiss-home .works .section-head>p{color:#4D554D}
+.swiss-home .philosophy .chapter{color:#766C60}
+.swiss-home .philosophy-copy p{color:#526075;line-height:1.85}
+.swiss-home .works{background:#F0EEE8}
+.swiss-home .works .section-head>p{color:#536077}
 .swiss-home .work-card{
-  background:#FCFBF7;
-  border:1px solid #DFD9CC;
+  background:#FFFDF9;
+  border:1px solid #DED7CB;
   min-height:325px;
   box-shadow:none;
   transition:transform .2s ease,border-color .2s ease;
 }
-.swiss-home .work-card:hover{transform:translateY(-3px);border-color:#B99B64}
-.swiss-home .work-card .n{color:#977542}
-.swiss-home .work-card h3{color:#222A23}
-.swiss-home .work-card p{color:#566057}
+.swiss-home .work-card:hover{transform:translateY(-3px);border-color:#C6A76F}
+.swiss-home .work-card .n{color:#A08456}
+.swiss-home .work-card h3{color:#203048}
+.swiss-home .work-card p{color:#5D6B80}
 .swiss-home .equation{
-  background:#171D19;
-  color:#F5F2EB;
+  background:#17263C;
+  color:#F7F5EF;
 }
-.swiss-home .equation h2 em{color:#E2C489}
-.swiss-home .equation .intro{color:#D0D5CC}
+.swiss-home .equation h2 em{color:#E4C995}
+.swiss-home .equation .intro{color:#D9DFE5}
 .swiss-home .equation-step{border-bottom-color:rgba(217,191,143,.23)}
-.swiss-home .equation-step .index{color:#D6B577}
-.swiss-home .equation-step small{color:#C6CDC4}
-.swiss-home .proof{background:#FAF9F5}
-.swiss-home .proof-card{background:#F0ECE3;border:1px solid #E0D8C8}
-.swiss-home .proof-stats{background:#D6C6A5}
-.swiss-home .proof-stat{background:#202722}
-.swiss-home .proof-stat strong{color:#E7C88E}
-.swiss-home .approach{background:#F8F7F2}
+.swiss-home .equation-step .index{color:#C6A76F}
+.swiss-home .equation-step small{color:#C4CED8}
+.swiss-home .proof{background:#FAF8F4}
+.swiss-home .proof-card{background:#EEEAE2;border:1px solid #DDD5C7}
+.swiss-home .proof-stats{background:#D9C29A}
+.swiss-home .proof-stat{background:#203048}
+.swiss-home .proof-stat strong{color:#E4C995}
+.swiss-home .approach{background:#F7F5EF}
 .swiss-home .quiet{background:#EEEAE2}
 .swiss-home .quiet img{opacity:1;filter:none}
-.swiss-home .faq{background:#FAF9F5}
-.swiss-home .faq-item button{color:#202722}
-.swiss-home .content-hub{background:#EFEDE6}
-.swiss-home .insights-hub{background:#F9F8F3}
+.swiss-home .faq{background:#FAF8F4}
+.swiss-home .faq-item button{color:#203048}
+.swiss-home .content-hub{background:#F0ECE5}
+.swiss-home .insights-hub{background:#F8F7F2}
 .swiss-home .hub-card{
-  background:#FFFEFA;
-  border:1px solid #E0DACE;
+  background:#FFFDF9;
+  border:1px solid #DED8CD;
   box-shadow:none;
   transition:transform .2s ease,border-color .2s ease;
 }
-.swiss-home .hub-card:hover{border-color:#B99A60;transform:translateY(-3px)}
-.swiss-home .hub-card .hub-n{color:#947443}
-.swiss-home .hub-card h3{color:#212822}
-.swiss-home .hub-card p{color:#555E55}
+.swiss-home .hub-card:hover{border-color:#C6A76F;transform:translateY(-3px)}
+.swiss-home .hub-card .hub-n{color:#A28353}
+.swiss-home .hub-card h3{color:#203048}
+.swiss-home .hub-card p{color:#5D6B7F}
 .swiss-home .contact{
-  background:#171D19;
+  background:#17263C;
   color:#F7F4EB;
 }
 .swiss-home .contact:after{border-color:rgba(213,175,108,.23)}
@@ -215,82 +215,82 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   border-color:rgba(201,168,112,.55);
   background:rgba(255,255,255,.02);
 }
-.swiss-home .contact .btn.gold{background:#C9A76B;color:#141813;border-color:#C9A76B}
-.swiss-home .site-footer{background:#101511;color:#C7C8BF;border-top:1px solid rgba(202,164,98,.3)}
-.swiss-home .site-footer .foot-brand{color:#F2F0E8}
+.swiss-home .contact .btn.gold{background:#C6A76F;color:#17263C;border-color:#C6A76F}
+.swiss-home .site-footer{background:#101B2C;color:#C8CFD6;border-top:1px solid rgba(202,164,98,.3)}
+.swiss-home .site-footer .foot-brand{color:#F7F5EF}
 
 /* INTERIOR PAGES: executive brief aesthetic. */
 .swiss-interior .nav-in{min-height:86px}
 .swiss-interior .hero{
-  background:#171D19;
-  color:#F8F7F3;
+  background:#17263C;
+  color:#F7F5EF;
   border-bottom:1px solid rgba(201,167,107,.3);
   padding:100px 0 110px;
 }
-.swiss-interior .hero .eyebrow{color:#DBBB7C;letter-spacing:.19em}
-.swiss-interior .hero .breadcrumb{color:#C7C9C0;letter-spacing:.03em}
+.swiss-interior .hero .eyebrow{color:#E4C995;letter-spacing:.19em}
+.swiss-interior .hero .breadcrumb{color:#CBD1D8;letter-spacing:.03em}
 .swiss-interior .hero h1{
-  color:#F8F7F2;
+  color:#F7F5EF;
   font-size:clamp(58px,6.8vw,99px);
   line-height:.99;
   letter-spacing:-.027em;
   max-width:1040px;
   text-wrap:balance;
 }
-.swiss-interior .hero h1 em{color:#E6C78B}
+.swiss-interior .hero h1 em{color:#E4C995}
 .swiss-interior .lead{
-  color:#D9DCD4;
+  color:#D9DFE5;
   font-size:clamp(17px,1.5vw,20px);
   line-height:1.85;
   max-width:820px;
 }
-.swiss-interior .lead strong{color:#F5E8CD;background:none}
-.swiss-interior .main{background:#F8F7F2}
-.swiss-interior .section{border-top:1px solid #DCD5C8}
-.swiss-interior .section p,.swiss-interior .panel p{color:#535C53}
-.swiss-interior .section h2{color:#222A23}
-.swiss-interior .section h2 em{color:#947444}
-.swiss-interior .section a{color:#856333;text-decoration-thickness:1px;text-underline-offset:3px}
+.swiss-interior .lead strong{color:#F5E9D1;background:none}
+.swiss-interior .main{background:#F7F5EF}
+.swiss-interior .section{border-top:1px solid #DDD5C8}
+.swiss-interior .section p,.swiss-interior .panel p{color:#5C687A}
+.swiss-interior .section h2{color:#203048}
+.swiss-interior .section h2 em{color:#9D7C4B}
+.swiss-interior .section a{color:#8F6A36;text-decoration-thickness:1px;text-underline-offset:3px}
 .swiss-interior .panel{
-  background:#F0EBE1;
-  border-left:3px solid #BB975C;
-  border-top:1px solid #DFD7C8;
-  border-right:1px solid #DFD7C8;
-  border-bottom:1px solid #DFD7C8;
+  background:#EEEAE2;
+  border-left:3px solid #C6A76F;
+  border-top:1px solid #DDD5C6;
+  border-right:1px solid #DDD5C6;
+  border-bottom:1px solid #DDD5C6;
   padding:38px 40px;
 }
-.swiss-interior .related{background:#F0EDE6;border-top:1px solid #D8D1C4}
+.swiss-interior .related{background:#F0ECE5;border-top:1px solid #DDD5C9}
 .swiss-interior .related-links a{
-  background:#FBFAF6;
-  border-color:#D9D1C4;
+  background:#FFFDF9;
+  border-color:#DDD6CC;
   transition:transform .18s,border-color .18s;
 }
 .swiss-interior .related-links a:hover{
-  border-color:#B9965E;
-  color:#222820;
+  border-color:#C6A76F;
+  color:#203048;
   transform:translateY(-2px)
 }
-.swiss-interior .contact{background:#171D19;color:#F8F7F2;border-top:1px solid rgba(201,167,107,.32)}
+.swiss-interior .contact{background:#17263C;color:#F7F5EF;border-top:1px solid rgba(201,167,107,.32)}
 .swiss-interior .contact .cta,
 .swiss-interior .cta{
-  background:#C9A76B;
-  color:#1B201A;
-  border:1px solid #C9A76B;
+  background:#C6A76F;
+  color:#17263C;
+  border:1px solid #C6A76F;
   transition:background .18s,transform .18s;
   text-decoration:none;
 }
 .swiss-interior .contact .cta:hover,.swiss-interior .cta:hover{
-  color:#141713;
-  background:#E4CA93;
+  color:#17263C;
+  background:#E9D29F;
   transform:translateY(-2px)
 }
 .swiss-interior footer{
-  background:#101511;
-  color:#CDD0C8;
+  background:#101B2C;
+  color:#C9D2DC;
   border-top:1px solid rgba(201,167,107,.35);
 }
-.swiss-interior footer a{color:#E1C38A}
-.swiss-interior footer a:hover{color:#F8F7F2}
+.swiss-interior footer a{color:#E4C995}
+.swiss-interior footer a:hover{color:#F7F5EF}
 
 /* Accessibly scaled typography and readable layouts on small screens. */
 @media(max-width:990px){
@@ -300,7 +300,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .swiss-interior .hero h1{font-size:clamp(54px,7.6vw,80px)}
 }
 @media(max-width:760px){
-  .swiss-home .nav-links{background:#171D19;border-color:rgba(201,167,107,.35)}
+  .swiss-home .nav-links{background:#17263C;border-color:rgba(201,167,107,.35)}
   .swiss-home .hero-unified{padding-top:58px;padding-bottom:64px}
   .swiss-home .hero-seal{padding:9px 14px;margin-bottom:23px}
   .swiss-home .hero-seal img{width:66px;height:89px}
@@ -333,4 +333,67 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(prefers-reduced-motion:reduce){
   .swiss-home .btn,.swiss-home .hub-card,.swiss-home .work-card,
   .swiss-interior .related-links a,.swiss-interior .cta{transition:none}
+}
+
+/* MIDNIGHT NAVY / CHAMPAGNE BRAND LOCKUP
+   The SVG artwork has a transparent background; do not draw a second tile behind it. */
+.swiss-home .nav .brand img,
+.swiss-interior .nav .brand img {
+  background:transparent;
+  border:0;
+  padding:0;
+  border-radius:0;
+  width:43px;
+  height:57px;
+  object-fit:contain;
+  filter:none;
+}
+.swiss-home .hero-seal{
+  background:transparent;
+  border:0;
+  padding:0;
+  box-shadow:none;
+  height:auto;
+  margin-bottom:18px;
+}
+.swiss-home .hero-seal img{
+  display:block;
+  width:124px;
+  height:158px;
+  object-fit:contain;
+  filter:none;
+}
+.swiss-home .hero-unified{
+  min-height:735px;
+}
+.swiss-home .hero-unified h1{
+  color:#F7F5EF;
+  margin-top:25px;
+  font-size:clamp(49px,5.45vw,79px);
+}
+.swiss-home .philosophy-copy strong,
+.swiss-home .quiet strong,
+.swiss-home .work-card strong{color:#17263C}
+.swiss-home .quiet blockquote{color:#24364D;border-left-color:#C6A76F}
+.swiss-home .hero-punch{color:#D9D1C1}
+.swiss-home .hero-cta .btn{color:#17263C}
+.swiss-home .hero-cta .btn.ghost{color:#F7F5EF}
+.swiss-home .work-card,
+.swiss-home .hub-card,
+.swiss-interior .related-links a{box-shadow:none}
+.swiss-home .nav .brand-name{color:#F7F5EF}
+.swiss-interior .nav .brand{color:#F7F5EF}
+.swiss-home .contact .btn.gold{color:#17263C}
+.swiss-interior .contact .cta,
+.swiss-interior .cta{color:#17263C}
+.swiss-interior footer,.swiss-home .site-footer{background:#101B2C}
+@media(max-width:760px){
+  .swiss-home .hero-seal img{width:96px;height:123px}
+  .swiss-home .hero-unified{min-height:0}
+  .swiss-home .hero-unified h1{font-size:clamp(40px,8.6vw,60px)}
+  .swiss-home .nav .brand img,.swiss-interior .nav .brand img{width:39px;height:52px}
+}
+@media(max-width:480px){
+  .swiss-home .hero-unified h1{font-size:clamp(35px,8.9vw,44px)}
+  .swiss-home .hero-seal img{width:87px;height:111px}
 }
