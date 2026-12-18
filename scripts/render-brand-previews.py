@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
-"""Raster previews of the original Swiss Sales SVG artwork; no logo redesign."""
+"""Render Swiss Sales favicon and social card using the original SVG ibex mark."""
 from io import BytesIO
 from pathlib import Path
-from PIL import Image
+
+from PIL import Image, ImageDraw
 import cairosvg
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-def render_svg(path, output_width):
-    data = cairosvg.svg2png(url=str(path), output_width=output_width)
-    return Image.open(BytesIO(data)).convert("RGBA")
+NAVY = "#17263C"
+CHAMPAGNE = "#C6A76F"
 
-def save_optimized(image, path):
-    image = image.convert("RGB")
-    image.save(path, "PNG", optimize=True)
 
-# Square favicon: the existing emblem intact, scaled to fit with whitespace.
-crest = render_svg(ASSETS / "crest-mark.svg", 320)
-square = Image.new("RGBA", (512, 512), "#FAF9F6")
-square.alpha_composite(crest, ((512 - crest.width) // 2, (512 - crest.height) // 2))
-save_optimized(square, ASSETS / "favicon-512.png")
+def render_svg(path: Path, output_width: int) -> Image.Image:
+    payload = cairosvg.svg2png(url=str(path), output_width=output_width)
+    return Image.open(BytesIO(payload)).convert("RGBA")
 
-# Social card: the existing, complete logo lockup, unchanged on a cream canvas.
-lockup = render_svg(ASSETS / "logo-lockup.svg", 960)
-card = Image.new("RGBA", (1200, 630), "#FAF9F6")
-card.alpha_composite(lockup, ((1200 - lockup.width) // 2, (630 - lockup.height) // 2))
-save_optimized(card, ASSETS / "social-preview.png")
-print("Generated original-artwork favicon and social preview.")
+
+def save_rgb(image: Image.Image, path: Path) -> None:
+    image.convert("RGB").save(path, "PNG", optimize=True)
+
+
+# Favicon: the small, transparent ibex crest on Midnight Navy (no cream sticker).
+icon = render_svg(ASSETS / "crest-mark.svg", 304)
+favicon = Image.new("RGBA", (512, 512), NAVY)
+favicon.alpha_composite(icon, ((512 - icon.width) // 2, (512 - icon.height) // 2))
+save_rgb(favicon, ASSETS / "favicon-512.png")
+
+# Social sharing image: original ibex crest + wordmark, now ivory and champagne.
+# Render into an uncluttered navy canvas with restrained gold rules.
+logo = render_svg(ASSETS / "logo-lockup-dark.svg", 900)
+social = Image.new("RGBA", (1200, 630), NAVY)
+draw = ImageDraw.Draw(social)
+draw.line((72, 53, 1128, 53), fill=CHAMPAGNE, width=2)
+draw.line((72, 576, 1128, 576), fill=CHAMPAGNE, width=2)
+social.alpha_composite(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2))
+save_rgb(social, ASSETS / "social-preview.png")
+print("Generated Swiss Sales Midnight Navy and Champagne favicon and social preview.")
