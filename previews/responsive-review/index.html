@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Swiss Sales responsive review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e4e6e8;color:#24272b;font:14px Arial,sans-serif}header{padding:16px 24px;background:#fff;border-bottom:1px solid #bbb}h1{font-size:18px;margin:0 0 12px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:grid;gap:4px}select,button{font:inherit;padding:9px;min-height:38px}button{cursor:pointer}#status{margin:14px 0 0;min-height:18px}#stage{padding:24px;overflow:auto}#frame-space{margin:0 auto;position:relative}iframe{display:block;transform-origin:top left;border:0;background:white;box-shadow:0 0 0 1px #bbc0c5}details{margin:16px 24px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:20px;max-height:500px;overflow:auto}.note{font-size:12px;color:#555}a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+<h1>Swiss Sales responsive review</h1>
+<div class="controls">
+<label>Page<select id="page-select"></select></label>
+<label>Viewport width<select id="width-select"></select></label>
+<label>Section<select id="section-select"><option value="">Top of page</option><option value="philosophy">Switzerland introduction</option><option value="what-we-do">What we do</option><option value="growth-method">Growth method</option><option value="proof">Results</option><option value="approach">Opportunity</option><option value="partnership">Partnership</option><option value="insights">Insights</option><option value="contact">Conversation</option></select></label>
+<button id="preview" type="button">Show preview</button>
+<button id="measure" type="button">Measure this page</button>
+<button id="audit" type="button">Audit every page</button>
+</div>
+<p id="status" role="status">Ready</p>
+<p class="note">The frame uses its actual selected CSS viewport width. Larger previews are scaled only to fit this review screen.</p>
+</header>
+<div id="stage"><div id="frame-space"><iframe id="site-frame" title="Swiss Sales page preview"></iframe></div></div>
+<details><summary>Layout report</summary><pre id="report">No measurements yet.</pre></details>
+<script>
+const pages=["/about/", "/ai-product-recommendations/", "/ai-sales-growth/", "/ai-search-optimization/", "/case-studies/packaging-supplies/", "/ecommerce-ai-search/", "/ecommerce-geo-audit/", "/google-ai-search-for-ecommerce/", "/growth-partnership/", "/", "/insights/ai-sales-attribution/", "/insights/collection-page-optimization-for-ai/", "/insights/find-untapped-revenue/", "/insights/how-to-choose-an-ai-search-partner/", "/insights/how-to-get-recommended-by-chatgpt/", "/insights/how-to-measure-ai-referred-sales/", "/insights/product-page-optimization-for-ai/", "/insights/real-customer-acquisition-cost/", "/insights/strategic-revenue-partnerships/", "/method/", "/performance-based-ai-marketing/", "/shopify-ai-search-optimization/"];
+const widths=[320,360,375,390,414,430,600,768,820,900,1024,1280,1440,1920];
+const auditWidths=[320,360,390,430,768,1024,1440,1920];
+const frame=document.querySelector('#site-frame');
+const pageSelect=document.querySelector('#page-select');
+const widthSelect=document.querySelector('#width-select');
+const sectionSelect=document.querySelector('#section-select');
+const status=document.querySelector('#status');
+const report=document.querySelector('#report');
+const space=document.querySelector('#frame-space');
+for(const path of pages){const o=document.createElement('option');o.value=path;o.textContent=path;pageSelect.append(o)}
+for(const width of widths){const o=document.createElement('option');o.value=width;o.textContent=width+' px';widthSelect.append(o)}
+widthSelect.value='390';
+function sizeFrame(width){
+  const height=width<=600?844:900;
+  const scale=Math.min(1,(document.documentElement.clientWidth-48)/width);
+  frame.style.width=width+'px';frame.style.height=height+'px';
+  frame.style.transform='scale('+scale+')';space.style.width=(width*scale)+'px';space.style.height=(height*scale)+'px';
+}
+async function loadPage(path,width,section=''){
+  sizeFrame(width);
+  await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error('Preview load timed out')),20000);
+    frame.onload=()=>{clearTimeout(timer);resolve()};
+    frame.src=path+'?responsive-review=20261218'+(section?'#'+section:'');
+  });
+  await frame.contentDocument.fonts.ready;
+  await Promise.all([...frame.contentDocument.images].map(img=>img.decode().catch(()=>{})));
+  await new Promise(resolve=>frame.contentWindow.requestAnimationFrame(()=>frame.contentWindow.requestAnimationFrame(resolve)));
+}
+function label(el){return el.tagName.toLowerCase()+(el.id?'#'+el.id:el.classList.length?'.'+[...el.classList].slice(0,3).join('.'):'')}
+function measure(){
+  const doc=frame.contentDocument,w=frame.contentWindow,vw=doc.documentElement.clientWidth;
+  const boxes=[],text=[],images=[],headings=[];
+  for(const el of doc.querySelectorAll('body *')){
+    if(!(el instanceof w.HTMLElement)||el.closest('.skip'))continue;
+    const rect=el.getBoundingClientRect(),style=w.getComputedStyle(el);
+    if(!rect.width||!rect.height||style.visibility==='hidden'||style.display==='none')continue;
+    if(rect.left < -1 || rect.right > vw+1)boxes.push({element:label(el),left:+rect.left.toFixed(2),right:+rect.right.toFixed(2),width:+rect.width.toFixed(2),text:el.textContent.trim().slice(0,100)});
+    if(/^H[1-6]$/.test(el.tagName))headings.push({element:label(el),text:el.textContent.trim(),font:style.fontSize,width:+rect.width.toFixed(2),height:+rect.height.toFixed(2)});
+  }
+  const walker=doc.createTreeWalker(doc.body,w.NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const node=walker.currentNode,parent=node.parentElement;
+    if(!node.textContent.trim()||!parent||parent.closest('script,style,.skip,[hidden]'))continue;
+    const style=w.getComputedStyle(parent);if(style.visibility==='hidden'||style.display==='none')continue;
+    const range=doc.createRange();range.selectNodeContents(node);
+    for(const rect of range.getClientRects()){
+      if(rect.width&&rect.height&&(rect.left < -1||rect.right > vw+1)){
+        text.push({element:label(parent),text:node.textContent.trim().slice(0,130),left:+rect.left.toFixed(2),right:+rect.right.toFixed(2),width:+rect.width.toFixed(2)});break;
+      }
+    }
+  }
+  for(const img of doc.images){if(!img.complete||!img.naturalWidth)images.push(img.getAttribute('src'))}
+  return {path:w.location.pathname,width:w.innerWidth,contentWidth:vw,scrollWidth:doc.documentElement.scrollWidth,fonts:doc.fonts.status,boxes,text,brokenImages:images,headings};
+}
+async function preview(){
+  status.textContent='Loading preview…';
+  try{await loadPage(pageSelect.value,+widthSelect.value,sectionSelect.value);status.textContent='Preview ready: '+pageSelect.value+' at '+widthSelect.value+' px';}
+  catch(e){status.textContent=e.message;}
+}
+document.querySelector('#preview').addEventListener('click',preview);
+document.querySelector('#measure').addEventListener('click',()=>{const result=measure();report.textContent=JSON.stringify(result,null,2);status.textContent='Measured '+result.path+' at '+result.width+' px: '+result.text.length+' text overflows, '+result.boxes.length+' box overflows';});
+document.querySelector('#audit').addEventListener('click',async()=>{
+  const results=[];document.querySelector('#audit').disabled=true;
+  try{
+    for(const path of pages){
+      for(const width of auditWidths){
+        pageSelect.value=path;widthSelect.value=width;sectionSelect.value='';
+        status.textContent='Auditing '+(results.length+1)+'/'+(pages.length*auditWidths.length)+': '+path+' at '+width+' px';
+        await loadPage(path,width);results.push(measure());
+        report.textContent=JSON.stringify({complete:false,checked:results.length,results},null,2);
+      }
+    }
+    const issues=results.filter(r=>r.boxes.length||r.text.length||r.brokenImages.length||r.scrollWidth>r.contentWidth+1);
+    report.textContent=JSON.stringify({complete:true,checked:results.length,issues:issues.length,results},null,2);
+    status.textContent='Audit complete: '+results.length+' page/width combinations; '+issues.length+' with issues.';
+  }catch(e){status.textContent='Audit stopped: '+e.message;report.textContent=JSON.stringify({complete:false,error:e.message,results},null,2);}
+  finally{document.querySelector('#audit').disabled=false}
+});
+window.addEventListener('resize',()=>sizeFrame(+widthSelect.value));
+preview();
+</script>
+</body>
+</html>
