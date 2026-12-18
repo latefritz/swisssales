@@ -66,6 +66,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .swiss-home .nav .nav-cta:hover {background:#FFFFFF;border-color:#FFFFFF;color:var(--ss-deep)}
 .swiss-home .nav-links.open {background:var(--ss-graphite);border-bottom:1px solid rgba(216,218,220,.25)}
 .swiss-home .nav-links.open a {color:var(--ss-platinum)}
+.swiss-home .nav-links .nav-mobile-contact {display:none}
 
 /* Clear platinum artwork against solid graphite. */
 .swiss-home .hero {
@@ -296,8 +297,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .swiss-home .faq-item button {text-align:left;align-items:flex-start;gap:20px}
 .swiss-home .faq-item .plus {flex-shrink:0}
 .swiss-home .contact h2 {font-size:clamp(40px,4.8vw,64px);line-height:1.08}
-.swiss-home .menu-toggle,.swiss-home .modal>button.close {min-width:44px;min-height:44px}
+.swiss-home .menu-toggle,.swiss-home .modal .close {min-width:44px;min-height:44px}
 .swiss-home .modal {max-height:min(900px,calc(100vh - 40px));max-height:min(900px,calc(100dvh - 40px))}
+.swiss-home .modal-close-bar {position:sticky;top:12px;height:0;z-index:3}
+.swiss-home .modal .close {
+  position:absolute;top:-12px;right:-5px;display:grid;place-items:center;
+  width:44px;height:44px;padding:0;border:0;background:var(--ss-paper);
+  color:var(--ss-ink);font-size:24px;line-height:1
+}
 .swiss-home .modal>.label {padding-right:36px}
 .swiss-interior .nav-in {padding-left:36px;padding-right:36px}
 .swiss-interior .links a {white-space:nowrap}
@@ -312,6 +319,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
     grid-template-columns:minmax(0,1fr);gap:32px
   }
   .swiss-home .philosophy-copy {padding-top:0}
+  .swiss-home .philosophy h2 em {display:block}
   .swiss-home .equation-chain {border-left:0;border-top:1px solid rgba(216,218,220,.25);padding:12px 0 0}
   .swiss-home :is(.philosophy,.equation,.approach,.quiet,.faq,.contact) h2 {
     font-size:clamp(36px,6.2vw,52px);line-height:1.1;letter-spacing:-.025em
@@ -320,6 +328,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .swiss-interior .section h2 {max-width:22ch}
 }
 @media(max-width:760px) {
+  .swiss-home .nav-links .nav-mobile-contact {
+    display:block;border-top:1px solid rgba(216,218,220,.25);margin-top:8px;padding-top:20px
+  }
   .swiss-home h2 {font-size:clamp(36px,7.7vw,52px);line-height:1.1;letter-spacing:-.025em}
   .swiss-home .quiet-layout {grid-template-columns:minmax(0,1fr);gap:36px}
   .swiss-home .quiet h2,.swiss-home .contact h2 {font-size:clamp(36px,7.7vw,52px)}
