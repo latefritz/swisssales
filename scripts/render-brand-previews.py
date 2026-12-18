@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render Swiss Sales favicon and social card using the original SVG ibex mark."""
+"""Export the outlined graphite/platinum SVG masters for browsers and sharing."""
 from io import BytesIO
 from pathlib import Path
 
@@ -9,8 +9,8 @@ import cairosvg
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-NAVY = "#17263C"
-CHAMPAGNE = "#C6A76F"
+GRAPHITE = "#24272B"
+PLATINUM = "#D8DADC"
 
 
 def render_svg(path: Path, output_width: int) -> Image.Image:
@@ -22,19 +22,25 @@ def save_rgb(image: Image.Image, path: Path) -> None:
     image.convert("RGB").save(path, "PNG", optimize=True)
 
 
-# Favicon: the small, transparent ibex crest on Midnight Navy (no cream sticker).
-icon = render_svg(ASSETS / "crest-mark.svg", 304)
-favicon = Image.new("RGBA", (512, 512), NAVY)
-favicon.alpha_composite(icon, ((512 - icon.width) // 2, (512 - icon.height) // 2))
-save_rgb(favicon, ASSETS / "favicon-512.png")
+# The favicon master has optical line weights for small sizes, no tiny lettering,
+# and safe margins on its graphite canvas. Downsample from a clean 4x render.
+icon = render_svg(ASSETS / "favicon.svg", 2048)
+for filename, size in (
+    ("favicon-512.png", 512),
+    ("favicon-32.png", 32),
+    ("apple-touch-icon.png", 180),
+):
+    raster = icon.resize((size, size), Image.Resampling.LANCZOS)
+    save_rgb(raster, ASSETS / filename)
 
-# Social sharing image: original ibex crest + wordmark, now ivory and champagne.
-# Render into an uncluttered navy canvas with restrained gold rules.
-logo = render_svg(ASSETS / "logo-lockup-dark.svg", 900)
-social = Image.new("RGBA", (1200, 630), NAVY)
+# Keep the full outlined crest and wordmark together without clipping or
+# stretching. Text is geometry, so the export never depends on system fonts.
+logo = render_svg(ASSETS / "logo-lockup-dark.svg", 1200)
+logo.thumbnail((1000, 480), Image.Resampling.LANCZOS)
+social = Image.new("RGBA", (1200, 630), GRAPHITE)
 draw = ImageDraw.Draw(social)
-draw.line((72, 53, 1128, 53), fill=CHAMPAGNE, width=2)
-draw.line((72, 576, 1128, 576), fill=CHAMPAGNE, width=2)
+draw.line((72, 53, 1128, 53), fill=PLATINUM, width=2)
+draw.line((72, 576, 1128, 576), fill=PLATINUM, width=2)
 social.alpha_composite(logo, ((1200 - logo.width) // 2, (630 - logo.height) // 2))
 save_rgb(social, ASSETS / "social-preview.png")
-print("Generated Swiss Sales Midnight Navy and Champagne favicon and social preview.")
+print("Generated Swiss Sales graphite and platinum icons and social preview.")
